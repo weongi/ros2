@@ -3,7 +3,7 @@ import rclpy as rp
 from rclpy.node import Node
 from turtlesim.msg import Pose
 
-class turtlesim_Subscriber(Node):
+class TurtlesimSubscriber(Node):
 	def __init__(self):
 		super().__init__("turtlesim_subscriber")
 		self.subscription = self.create_subscription(
@@ -16,7 +16,7 @@ class turtlesim_Subscriber(Node):
 def main():
 	rp.init()
 
-	turtlesim_subscriber = turtlesim_Subscriber()
+	turtlesim_subscriber = TurtlesimSubscriber()
 	rp.spin(turtlesim_subscriber)
 
 	turtlesim_subscriber.destroy_node()

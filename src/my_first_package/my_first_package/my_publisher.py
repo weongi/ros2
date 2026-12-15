@@ -3,7 +3,7 @@ import rclpy as rp
 from rclpy.node import Node
 from geometry_msgs.msg import Twist
 
-class turtlesimPublisher(Node):
+class TurtlesimPublisher(Node):
     def __init__(self):
         super().__init__("turtlesim_publisher")
         self.publisher = self.create_publisher(Twist, '/turtle1/cmd_vel',10)
@@ -19,7 +19,7 @@ class turtlesimPublisher(Node):
 def main():
     rp.init()
 
-    turtlesim_publisher = turtlesimPublisher()
+    turtlesim_publisher = TurtlesimPublisher()
     rp.spin(turtlesim_publisher)
 
     turtlesim_publisher.destroy_node()
