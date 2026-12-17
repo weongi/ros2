@@ -31,6 +31,10 @@ setup(
             'my_service_server = my_first_package.my_service_server:main',
             'dist_turtle_action_server = my_first_package.dist_turtle_action_server:main',
             'my_multi_thread = my_first_package.my_multi_thread:main',
+            'control_setpen = my_first_package.control_setpen:main',
+            'turtle_mv = my_first_package.turtle_mv:main',
+            'turtle_cmd_vel = my_first_package.turtle_cmd_vel:main',
+            'turtle_cmd_pub = my_first_package.turtle_cmd_pub:main',
         ],
     },
 )
