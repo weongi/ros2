@@ -35,6 +35,9 @@ setup(
             'turtle_mv = my_first_package.turtle_mv:main',
             'turtle_cmd_vel = my_first_package.turtle_cmd_vel:main',
             'turtle_cmd_pub = my_first_package.turtle_cmd_pub:main',
+            'turtle_pub = my_first_package.turtle_pub:main',
+            'turtle_sub_pub = my_first_package.turtle_sub_pub:main',
+            'turtle_cli_spawn = my_first_package.turtle_cli_spawn:main',
         ],
     },
 )
