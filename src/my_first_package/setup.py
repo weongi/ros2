@@ -38,6 +38,8 @@ setup(
             'turtle_pub = my_first_package.turtle_pub:main',
             'turtle_sub_pub = my_first_package.turtle_sub_pub:main',
             'turtle_cli_spawn = my_first_package.turtle_cli_spawn:main',
+            'tutle_pub = my_first_package.tutle_pub:main',
+            'turtle_server = my_first_package.turtle_server:main',
         ],
     },
 )
