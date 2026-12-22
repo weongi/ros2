@@ -9,6 +9,7 @@ from turtlesim.msg import Pose
 from geometry_msgs.msg import Twist
 from my_first_package.my_subscriber import TurtlesimSubscriber
 from rcl_interfaces.msg import SetParametersResult
+from rcl_interfaces.msg import ParameterDescriptor, FloatingPointRange
 
 class TurtlesimSub_Action(TurtlesimSubscriber):
 	def __init__(self, ac_server):
@@ -29,12 +30,27 @@ class DistTurtleServer(Node):
 		self.previous_pose = Pose()
 		self.publisher = self.create_publisher(Twist, '/turtle1/cmd_vel',10) 
 		self._action_server = ActionServer(self, DistTurtle, 'dist_turtle', self.excute_callback)
-		self.declare_parameter('quantile_time', 0.75)
+		
+		self.get_logger().info('Dist turtle action server is started.')
+
+		param_desc_quantile = ParameterDescriptor(
+			description = 'quantile time description',
+			floating_point_range = [FloatingPointRange(
+				from_value=0.0,
+				to_value=1.0,
+				step=0.01
+				)]
+			)
+
+		self.declare_parameter('quantile_time', 0.75, param_desc_quantile)
 		self.declare_parameter('almost_goal_time', 0.95)
 
 		(quantile_time, almost_goal_time) = self.get_parameters(['quantile_time', 'almost_goal_time'])
 		self.quantile_time = quantile_time.value
 		self.almost_goal_time = almost_goal_time.value
+
+		output_msg = "Quantile time is" + str(self.quantile_time) + " and almost_goal_time" + str(self.almost_goal_time)
+		self.get_logger().info(output_msg)
 
 		self.add_on_set_parameters_callback(self.parameter_callback)
 
@@ -48,7 +64,9 @@ class DistTurtleServer(Node):
 			if param.name == 'quantile_time':
 				self.almost_goal_time = param.value
 
-		print('quantile_time and almost_goal_time is', self.quantile_time, self.almost_goal_time)
+		output_msg =  "Quantile time is" + str(self.quantile_time) + " and almost_goal_time" + str(Self.almost_goal_time)
+		self.get_logger().info(output_msg)
+
 
 		return SetParametersResult(successful = True)
 
@@ -77,6 +95,12 @@ class DistTurtleServer(Node):
 			feedback_msg.remained_dist = goal_handle.request.dist - self.total_dist
 			goal_handle.publish_feedback(feedback_msg)
 			self.publisher.publish(msg)
+			tmp = feedback_msg.remained_dist - goal_handle.request.dist * self.quantile_time
+			tmp = abs(tmp)
+			if tmp < 0.02:
+				output_msg = "The turtle passes the" + str(self.quantile_time) + "point." + " : " + str(tmp)
+				self.get_logger().info(output_msg)
+
 			time.sleep(0.1)
 
 			if feedback_msg.remained_dist < 0.2:
